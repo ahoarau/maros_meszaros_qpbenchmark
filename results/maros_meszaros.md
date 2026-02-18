@@ -2,10 +2,10 @@
 
 | Number of problems | 138 |
 |:-------------------|:--------------------|
-| Benchmark version  | 2.3.0 |
-| Date               | 2024-09-07 14:41:56.482503+00:00 |
-| CPU                | [Intel(R) Core(TM) i7-6500U CPU @ 2.50GHz](#cpu-info) |
-| Run by             | [@stephane-caron](https://github.com/stephane-caron/) |
+| Benchmark version  | 2.5.0 |
+| Date               | 2026-02-18 17:28:50.025614+00:00 |
+| CPU                | [AMD Ryzen Threadripper PRO 7955WX 16-Cores](#cpu-info) |
+| Run by             | [@qpbenchmark-user](https://github.com/qpbenchmark-user/) |
 
 Benchmark reports are copious as we aim to document comparison factors as much as possible. You can also [jump to results](#results-by-settings) directly.
 
@@ -13,14 +13,11 @@ Benchmark reports are copious as we aim to document comparison factors as much a
 
 * [Description](#description)
 * [Solvers](#solvers)
-* [Settings](#settings)
-* [CPU info](#cpu-info)
-* [Known limitations](#known-limitations)
 * [Results by settings](#results-by-settings)
-    * [Default](#default)
-    * [High accuracy](#high-accuracy)
-    * [Low accuracy](#low-accuracy)
-    * [Mid accuracy](#mid-accuracy)
+    * [Default settings](#default-settings)
+    * [High accuracy settings](#high-accuracy-settings)
+    * [Low accuracy settings](#low-accuracy-settings)
+    * [Mid accuracy settings](#mid-accuracy-settings)
 * [Results by metric](#results-by-metric)
     * [Success rate](#success-rate)
     * [Computation time](#computation-time)
@@ -28,6 +25,9 @@ Benchmark reports are copious as we aim to document comparison factors as much a
         * [Primal residual](#primal-residual)
         * [Dual residual](#dual-residual)
         * [Duality gap](#duality-gap)
+* [Settings](#settings)
+* [Known limitations](#known-limitations)
+* [CPU info](#cpu-info)
 
 ## Description
 
@@ -37,42 +37,199 @@ Standard set of problems designed to be difficult.
 
 | solver   | version               |
 |:---------|:----------------------|
-| clarabel | 0.9.0                 |
+| clarabel | 0.11.1                |
 | cvxopt   | 1.3.2                 |
-| gurobi   | 11.0.3 (size-limited) |
-| highs    | 1.7.2                 |
-| osqp     | 0.6.7.post0           |
-| piqp     | 0.4.1                 |
-| proxqp   | 0.6.6                 |
-| qpalm    | 1.2.3                 |
-| scs      | 3.2.6                 |
+| gurobi   | 13.0.1 (size-limited) |
+| highs    | 1.13.1                |
+| kvxopt   | 1.3.2.4               |
+| piqp     | 0.6.2                 |
+| proxqp   | 0.7.2                 |
+| qpalm    | 1.2.6                 |
+| scs      | 3.2.11                |
 
-All solvers were called via [qpsolvers](https://github.com/qpsolvers/qpsolvers) v4.3.3.
+All solvers were called via [qpsolvers](https://github.com/qpsolvers/qpsolvers) v4.8.2.
 
-## CPU info
+## Results by settings
 
-| Property | Value |
-|----------|-------|
-| `arch` | X86_64 |
-| `arch_string_raw` | x86_64 |
-| `bits` | 64 |
-| `brand_raw` | Intel(R) Core(TM) i7-6500U CPU @ 2.50GHz |
-| `count` | 4 |
-| `cpuinfo_version_string` | 9.0.0 |
-| `family` | 6 |
-| `flags` | `3dnowprefetch`, `abm`, `acpi`, `adx`, `aes`, `aperfmperf`, `apic`, `arat`, `arch_capabilities`, `arch_perfmon`, `art`, `avx`, `avx2`, `bmi1`, `bmi2`, `bts`, `clflush`, `clflushopt`, `cmov`, `constant_tsc`, `cpuid`, `cpuid_fault`, `cx16`, `cx8`, `de`, `ds_cpl`, `dtes64`, `dtherm`, `dts`, `epb`, `ept`, `ept_ad`, `erms`, `est`, `f16c`, `flexpriority`, `flush_l1d`, `fma`, `fpu`, `fsgsbase`, `fxsr`, `ht`, `hwp`, `hwp_act_window`, `hwp_epp`, `hwp_notify`, `ibpb`, `ibrs`, `ida`, `intel_pt`, `invpcid`, `invpcid_single`, `lahf_lm`, `lm`, `mca`, `mce`, `md_clear`, `mmx`, `monitor`, `movbe`, `mpx`, `msr`, `mtrr`, `nonstop_tsc`, `nopl`, `nx`, `osxsave`, `pae`, `pat`, `pbe`, `pcid`, `pclmulqdq`, `pdcm`, `pdpe1gb`, `pebs`, `pge`, `pln`, `pni`, `popcnt`, `pse`, `pse36`, `pti`, `pts`, `rdrand`, `rdrnd`, `rdseed`, `rdtscp`, `rep_good`, `sdbg`, `sep`, `sgx`, `smap`, `smep`, `ss`, `ssbd`, `sse`, `sse2`, `sse4_1`, `sse4_2`, `ssse3`, `stibp`, `syscall`, `tm`, `tm2`, `tpr_shadow`, `tsc`, `tsc_adjust`, `tsc_deadline_timer`, `tscdeadline`, `vme`, `vmx`, `vnmi`, `vpid`, `x2apic`, `xgetbv1`, `xsave`, `xsavec`, `xsaveopt`, `xsaves`, `xtopology`, `xtpr` |
-| `hz_actual_friendly` | 2.2676 GHz |
-| `hz_advertised_friendly` | 2.5000 GHz |
-| `l1_data_cache_size` | 65536 |
-| `l1_instruction_cache_size` | 65536 |
-| `l2_cache_associativity` | 6 |
-| `l2_cache_line_size` | 256 |
-| `l2_cache_size` | 524288 |
-| `l3_cache_size` | 4194304 |
-| `model` | 78 |
-| `python_version` | 3.12.4.final.0 (64 bit) |
-| `stepping` | 3 |
-| `vendor_id_raw` | GenuineIntel |
+### Default settings
+
+Solvers are compared over the whole test set by [shifted geometric mean](https://github.com/qpsolvers/qpbenchmark#shifted-geometric-mean) (shm). Lower is better, 1.0 is the best.
+
+|          |   [Success rate](#success-rate) (%) |   [Runtime](#computation-time) (shm) |   [Primal residual](#primal-residual) (shm) |   [Dual residual](#dual-residual) (shm) |   [Duality gap](#duality-gap) (shm) |
+|:---------|------------------------------------:|-------------------------------------:|--------------------------------------------:|----------------------------------------:|------------------------------------:|
+| clarabel |                                89.1 |                                  4.3 |                                        10.9 |                                    11.1 |                                 2.3 |
+| cvxopt   |                                52.2 |                                 59.7 |                                        54.5 |                                    54.9 |                                 3.4 |
+| gurobi   |                                26.1 |                                250.5 |                                       104.5 |                                   105.5 |                                 1.3 |
+| highs    |                                65.2 |                                 21.2 |                                        31.0 |                                    31.4 |                                 8.7 |
+| kvxopt   |                                53.6 |                                 61.4 |                                        52.4 |                                    52.9 |                                 3.4 |
+| piqp     |                                95.7 |                                  1.0 |                                         1.0 |                                     1.0 |                                 1.0 |
+| proxqp   |                                72.5 |                                 34.9 |                                        33.0 |                                    33.3 |                                 1.6 |
+| qpalm    |                                55.1 |                                  2.4 |                                        96.8 |                                    70.1 |                                65.8 |
+| scs      |                                62.3 |                                  8.6 |                                       385.5 |                                    70.4 |                                19.1 |
+
+### High accuracy settings
+
+Solvers are compared over the whole test set by [shifted geometric mean](https://github.com/qpsolvers/qpbenchmark#shifted-geometric-mean) (shm). Lower is better, 1.0 is the best.
+
+|          |   [Success rate](#success-rate) (%) |   [Runtime](#computation-time) (shm) |   [Primal residual](#primal-residual) (shm) |   [Dual residual](#dual-residual) (shm) |   [Duality gap](#duality-gap) (shm) |
+|:---------|------------------------------------:|-------------------------------------:|--------------------------------------------:|----------------------------------------:|------------------------------------:|
+| clarabel |                                62.3 |                                  1.3 |                                         1.5 |                                  5889.1 |                             11343.2 |
+| cvxopt   |                                 4.3 |                                 10.8 |                                   4157465.9 |                                   304.8 |                        1597535653.3 |
+| gurobi   |                                 8.0 |                                 35.4 |                                        11.0 |                                   219.2 |                              3914.1 |
+| highs    |                                 0.0 |                                  4.6 |                                       253.2 |                               4367030.3 |                        6448485097.4 |
+| kvxopt   |                                 4.3 |                                 10.9 |                                   4356218.5 |                                   304.8 |                        1597535670.3 |
+| piqp     |                                77.5 |                                  1.0 |                                         1.0 |                                     1.0 |                              1332.2 |
+| proxqp   |                                55.1 |                                  8.1 |                                         3.2 |                                     2.2 |                                38.6 |
+| qpalm    |                                28.3 |                                  6.3 |                                         4.0 |                                     1.9 |                           1342717.1 |
+| scs      |                                42.8 |                                 15.1 |                                         4.6 |                                     2.5 |                                 1.0 |
+
+### Low accuracy settings
+
+Solvers are compared over the whole test set by [shifted geometric mean](https://github.com/qpsolvers/qpbenchmark#shifted-geometric-mean) (shm). Lower is better, 1.0 is the best.
+
+|          |   [Success rate](#success-rate) (%) |   [Runtime](#computation-time) (shm) |   [Primal residual](#primal-residual) (shm) |   [Dual residual](#dual-residual) (shm) |   [Duality gap](#duality-gap) (shm) |
+|:---------|------------------------------------:|-------------------------------------:|--------------------------------------------:|----------------------------------------:|------------------------------------:|
+| clarabel |                                89.1 |                                  1.8 |                                         1.6 |                                   281.9 |                                 2.0 |
+| cvxopt   |                                42.0 |                                 39.7 |                                         4.8 |                                     4.7 |                              4738.3 |
+| gurobi   |                                26.1 |                                194.3 |                                         3.8 |                                     5.9 |                                 2.2 |
+| highs    |                                41.3 |                                 13.3 |                                         1.0 |                                     9.0 |                             14465.5 |
+| kvxopt   |                                42.8 |                                 40.8 |                                         4.9 |                                     4.5 |                              5018.9 |
+| piqp     |                                95.7 |                                  1.0 |                                         3.0 |                                     1.0 |                                 1.0 |
+| proxqp   |                                70.3 |                                 25.6 |                                         1.5 |                                     2.1 |                                14.2 |
+| qpalm    |                                30.4 |                                  2.4 |                                         1.7 |                                     1.0 |                             12870.0 |
+| scs      |                                73.2 |                                 16.9 |                                        32.3 |                                     3.0 |                                 1.1 |
+
+### Mid accuracy settings
+
+Solvers are compared over the whole test set by [shifted geometric mean](https://github.com/qpsolvers/qpbenchmark#shifted-geometric-mean) (shm). Lower is better, 1.0 is the best.
+
+|          |   [Success rate](#success-rate) (%) |   [Runtime](#computation-time) (shm) |   [Primal residual](#primal-residual) (shm) |   [Dual residual](#dual-residual) (shm) |   [Duality gap](#duality-gap) (shm) |
+|:---------|------------------------------------:|-------------------------------------:|--------------------------------------------:|----------------------------------------:|------------------------------------:|
+| clarabel |                                87.0 |                                  1.2 |                                         1.2 |                                   120.8 |                                16.7 |
+| cvxopt   |                                23.9 |                                 13.6 |                                      8098.4 |                                    21.8 |                           3179606.1 |
+| gurobi   |                                19.6 |                                 63.9 |                                        10.1 |                                     5.9 |                                 7.0 |
+| highs    |                                19.6 |                                  5.2 |                                         3.6 |                                  8043.1 |                          10106196.6 |
+| kvxopt   |                                24.6 |                                 14.0 |                                      8485.0 |                                    21.6 |                           3375367.9 |
+| piqp     |                                92.0 |                                  1.0 |                                         1.0 |                                     1.0 |                                 2.5 |
+| proxqp   |                                65.9 |                                 11.7 |                                         5.1 |                                     2.6 |                                 1.0 |
+| qpalm    |                                30.4 |                                  1.4 |                                         4.6 |                                     1.4 |                           1710247.3 |
+| scs      |                                59.4 |                                 12.2 |                                         8.6 |                                     3.3 |                                 1.1 |
+
+## Results by metric
+
+### Success rate
+
+Precentage of problems each solver is able to solve:
+
+|          |   default |   high_accuracy |   low_accuracy |   mid_accuracy |
+|:---------|----------:|----------------:|---------------:|---------------:|
+| clarabel |        89 |              62 |             89 |             87 |
+| cvxopt   |        52 |               4 |             42 |             24 |
+| gurobi   |        26 |               8 |             26 |             20 |
+| highs    |        65 |               0 |             41 |             20 |
+| kvxopt   |        54 |               4 |             43 |             25 |
+| piqp     |        96 |              78 |             96 |             92 |
+| proxqp   |        72 |              55 |             70 |             66 |
+| qpalm    |        55 |              28 |             30 |             30 |
+| scs      |        62 |              43 |             73 |             59 |
+
+Rows are [solvers](#solvers) and columns are [settings](#settings). We consider that a solver successfully solved a problem when (1) it returned with a success status and (2) its solution satisfies optimality conditions within [tolerance](#settings). The second table below summarizes the frequency at which solvers return success (1) and the corresponding solution did indeed pass tolerance checks.
+
+Percentage of problems where "solved" return codes are correct:
+
+|          |   default |   high_accuracy |   low_accuracy |   mid_accuracy |
+|:---------|----------:|----------------:|---------------:|---------------:|
+| clarabel |        97 |              78 |             93 |             96 |
+| cvxopt   |        91 |              49 |             78 |             61 |
+| gurobi   |       100 |              82 |            100 |             93 |
+| highs    |        88 |              30 |             61 |             42 |
+| kvxopt   |        91 |              49 |             77 |             59 |
+| piqp     |        96 |              90 |             97 |             99 |
+| proxqp   |        96 |              95 |             96 |            100 |
+| qpalm    |        57 |              67 |             34 |             38 |
+| scs      |        74 |              97 |             97 |             98 |
+
+### Computation time
+
+We compare solver computation times over the whole test set using the shifted geometric mean. Intuitively, a solver with a shifted-geometric-mean runtime of Y is Y times slower than the best solver over the test set. See [Metrics](https://github.com/qpsolvers/qpbenchmark#metrics) for details.
+
+Shifted geometric mean of solver computation times (1.0 is the best):
+
+|          |   default |   high_accuracy |   low_accuracy |   mid_accuracy |
+|:---------|----------:|----------------:|---------------:|---------------:|
+| clarabel |       4.3 |             1.3 |            1.8 |            1.2 |
+| cvxopt   |      59.7 |            10.8 |           39.7 |           13.6 |
+| gurobi   |     250.5 |            35.4 |          194.3 |           63.9 |
+| highs    |      21.2 |             4.6 |           13.3 |            5.2 |
+| kvxopt   |      61.4 |            10.9 |           40.8 |           14.0 |
+| piqp     |       1.0 |             1.0 |            1.0 |            1.0 |
+| proxqp   |      34.9 |             8.1 |           25.6 |           11.7 |
+| qpalm    |       2.4 |             6.3 |            2.4 |            1.4 |
+| scs      |       8.6 |            15.1 |           16.9 |           12.2 |
+
+Rows are solvers and columns are solver settings. The shift is $sh = 10$. As in the OSQP and ProxQP benchmarks, we assume a solver's run time is at the [time limit](#settings) when it fails to solve a problem.
+
+### Optimality conditions
+
+#### Primal residual
+
+The primal residual measures the maximum (equality and inequality) constraint violation in the solution returned by a solver. We use the shifted geometric mean to compare solver primal residuals over the whole test set. Intuitively, a solver with a shifted-geometric-mean primal residual of Y is Y times less precise on constraints than the best solver over the test set. See [Metrics](https://github.com/qpsolvers/qpbenchmark#metrics) for details.
+
+Shifted geometric means of primal residuals (1.0 is the best):
+
+|          |   default |   high_accuracy |   low_accuracy |   mid_accuracy |
+|:---------|----------:|----------------:|---------------:|---------------:|
+| clarabel |      10.9 |             1.5 |            1.6 |            1.2 |
+| cvxopt   |      54.5 |       4157465.9 |            4.8 |         8098.4 |
+| gurobi   |     104.5 |            11.0 |            3.8 |           10.1 |
+| highs    |      31.0 |           253.2 |            1.0 |            3.6 |
+| kvxopt   |      52.4 |       4356218.5 |            4.9 |         8485.0 |
+| piqp     |       1.0 |             1.0 |            3.0 |            1.0 |
+| proxqp   |      33.0 |             3.2 |            1.5 |            5.1 |
+| qpalm    |      96.8 |             4.0 |            1.7 |            4.6 |
+| scs      |     385.5 |             4.6 |           32.3 |            8.6 |
+
+Rows are solvers and columns are solver settings. The shift is $sh = 10$. A solver that fails to find a solution receives a primal residual equal to the full [primal tolerance](#settings).
+
+#### Dual residual
+
+The dual residual measures the maximum violation of the dual feasibility condition in the solution returned by a solver. We use the shifted geometric mean to compare solver dual residuals over the whole test set. Intuitively, a solver with a shifted-geometric-mean dual residual of Y is Y times less precise on the dual feasibility condition than the best solver over the test set. See [Metrics](https://github.com/qpsolvers/qpbenchmark#metrics) for details.
+
+Shifted geometric means of dual residuals (1.0 is the best):
+
+|          |   default |   high_accuracy |   low_accuracy |   mid_accuracy |
+|:---------|----------:|----------------:|---------------:|---------------:|
+| clarabel |      11.1 |          5889.1 |          281.9 |          120.8 |
+| cvxopt   |      54.9 |           304.8 |            4.7 |           21.8 |
+| gurobi   |     105.5 |           219.2 |            5.9 |            5.9 |
+| highs    |      31.4 |       4367030.3 |            9.0 |         8043.1 |
+| kvxopt   |      52.9 |           304.8 |            4.5 |           21.6 |
+| piqp     |       1.0 |             1.0 |            1.0 |            1.0 |
+| proxqp   |      33.3 |             2.2 |            2.1 |            2.6 |
+| qpalm    |      70.1 |             1.9 |            1.0 |            1.4 |
+| scs      |      70.4 |             2.5 |            3.0 |            3.3 |
+
+Rows are solvers and columns are solver settings. The shift is $sh = 10$. A solver that fails to find a solution receives a dual residual equal to the full [dual tolerance](#settings).
+
+#### Duality gap
+
+The duality gap measures the consistency of the primal and dual solutions returned by a solver. A duality gap close to zero ensures that the complementarity slackness optimality condition is satisfied. We use the shifted geometric mean to compare solver duality gaps over the whole test set. Intuitively, a solver with a shifted-geometric-mean duality gap of Y is Y times less precise on the complementarity slackness condition than the best solver over the test set. See [Metrics](https://github.com/qpsolvers/qpbenchmark#metrics) for details.
+
+Shifted geometric means of duality gaps (1.0 is the best):
+
+|          |   default |   high_accuracy |   low_accuracy |   mid_accuracy |
+|:---------|----------:|----------------:|---------------:|---------------:|
+| clarabel |       2.3 |         11343.2 |            2.0 |           16.7 |
+| cvxopt   |       3.4 |    1597535653.3 |         4738.3 |      3179606.1 |
+| gurobi   |       1.3 |          3914.1 |            2.2 |            7.0 |
+| highs    |       8.7 |    6448485097.4 |        14465.5 |     10106196.6 |
+| kvxopt   |       3.4 |    1597535670.3 |         5018.9 |      3375367.9 |
+| piqp     |       1.0 |          1332.2 |            1.0 |            2.5 |
+| proxqp   |       1.6 |            38.6 |           14.2 |            1.0 |
+| qpalm    |      65.8 |       1342717.1 |        12870.0 |      1710247.3 |
+| scs      |      19.1 |             1.0 |            1.1 |            1.1 |
+
+Rows are solvers and columns are solver settings. The shift is $sh = 10$. A solver that fails to find a solution receives a duality gap equal to the full [gap tolerance](#settings).
 
 ## Settings
 
@@ -89,19 +246,20 @@ Solvers for each settings are configured as follows:
 
 | solver   | parameter                        | default   |   high_accuracy |   low_accuracy |   mid_accuracy |
 |:---------|:---------------------------------|:----------|----------------:|---------------:|---------------:|
+| clarabel | ``max_threads``                  | 1         |           1     |          1     |          1     |
 | clarabel | ``tol_feas``                     | -         |           1e-09 |          0.001 |          1e-06 |
 | clarabel | ``tol_gap_abs``                  | -         |           1e-09 |          0.001 |          1e-06 |
 | clarabel | ``tol_gap_rel``                  | -         |           0     |          0     |          0     |
 | cvxopt   | ``feastol``                      | -         |           1e-09 |          0.001 |          1e-06 |
 | gurobi   | ``FeasibilityTol``               | -         |           1e-09 |          0.001 |          1e-06 |
 | gurobi   | ``OptimalityTol``                | -         |           1e-09 |          0.001 |          1e-06 |
+| gurobi   | ``Threads``                      | 1         |           1     |          1     |          1     |
 | gurobi   | ``TimeLimit``                    | 1000.0    |        1000     |       1000     |       1000     |
 | highs    | ``dual_feasibility_tolerance``   | -         |           1e-09 |          0.001 |          1e-06 |
 | highs    | ``primal_feasibility_tolerance`` | -         |           1e-09 |          0.001 |          1e-06 |
+| highs    | ``threads``                      | 1         |           1     |          1     |          1     |
 | highs    | ``time_limit``                   | 1000.0    |        1000     |       1000     |       1000     |
-| osqp     | ``eps_abs``                      | -         |           1e-09 |          0.001 |          1e-06 |
-| osqp     | ``eps_rel``                      | -         |           0     |          0     |          0     |
-| osqp     | ``time_limit``                   | 1000.0    |        1000     |       1000     |       1000     |
+| kvxopt   | ``feastol``                      | -         |           1e-09 |          0.001 |          1e-06 |
 | piqp     | ``check_duality_gap``            | -         |           1     |          1     |          1     |
 | piqp     | ``eps_abs``                      | -         |           1e-09 |          0.001 |          1e-06 |
 | piqp     | ``eps_duality_gap_abs``          | -         |           1e-09 |          0.001 |          1e-06 |
@@ -126,184 +284,25 @@ The following [issues](https://github.com/qpsolvers/qpbenchmark/issues) have bee
 - [#60](https://github.com/qpsolvers/qpbenchmark/issues/60): Conversion to SOCP limits performance of ECOS
 - [#88](https://github.com/qpsolvers/qpbenchmark/issues/88): CPU thermal throttling
 
-## Results by settings
+## CPU info
 
-### Default
+| Property | Value |
+|----------|-------|
+| `arch` | X86_64 |
+| `arch_string_raw` | x86_64 |
+| `bits` | 64 |
+| `brand_raw` | AMD Ryzen Threadripper PRO 7955WX 16-Cores |
+| `count` | 32 |
+| `family` | 25 |
+| `flags` | `3dnow`, `3dnowprefetch`, `abm`, `adx`, `aes`, `apic`, `arat`, `avx`, `avx2`, `avx512_bf16`, `avx512_bitalg`, `avx512_vbmi2`, `avx512_vnni`, `avx512_vpopcntdq`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, `avx512f`, `avx512ifma`, `avx512vbmi`, `avx512vbmi2`, `avx512vl`, `avx512vnni`, `avx512vpopcntdq`, `bmi1`, `bmi2`, `clflush`, `clflushopt`, `clwb`, `clzero`, `cmov`, `cmp_legacy`, `constant_tsc`, `cpuid`, `cr8_legacy`, `cx16`, `cx8`, `de`, `decodeassists`, `erms`, `extd_apicid`, `f16c`, `flushbyasid`, `fma`, `fpu`, `fsgsbase`, `fsrm`, `fxsr`, `fxsr_opt`, `gfni`, `ht`, `hypervisor`, `ibpb`, `ibrs`, `invpcid`, `lahf_lm`, `lm`, `mca`, `mce`, `misalignsse`, `mmx`, `mmxext`, `movbe`, `msr`, `mtrr`, `nonstop_tsc`, `nopl`, `npt`, `nrip_save`, `nx`, `osvw`, `osxsave`, `pae`, `pat`, `pausefilter`, `pcid`, `pclmulqdq`, `pdpe1gb`, `perfctr_core`, `pfthreshold`, `pge`, `pni`, `popcnt`, `pse`, `pse36`, `rdpid`, `rdrand`, `rdrnd`, `rdseed`, `rdtscp`, `rep_good`, `sep`, `sha`, `sha_ni`, `smap`, `smep`, `ssbd`, `sse`, `sse2`, `sse4_1`, `sse4_2`, `sse4a`, `ssse3`, `stibp`, `svm`, `syscall`, `topoext`, `tsc`, `tsc_known_freq`, `tsc_reliable`, `tsc_scale`, `umip`, `v_vmsave_vmload`, `vaes`, `vmcb_clean`, `vme`, `vmmcall`, `vpclmulqdq`, `xgetbv1`, `xsave`, `xsavec`, `xsaveerptr`, `xsaveopt`, `xsaves` |
+| `l1_data_cache_size` | 524288 |
+| `l1_instruction_cache_size` | 524288 |
+| `l2_cache_associativity` | 6 |
+| `l2_cache_line_size` | 1024 |
+| `l2_cache_size` | 16777216 |
+| `l3_cache_size` | 1048576 |
+| `model` | 24 |
+| `python_version` | 3.12.12.final.0 (64 bit) |
+| `stepping` | 1 |
+| `vendor_id_raw` | AuthenticAMD |
 
-Solvers are compared over the whole test set by [shifted geometric mean](https://github.com/qpsolvers/qpbenchmark#shifted-geometric-mean) (shm). Lower is better, 1.0 is the best.
-
-|          |   [Success rate](#success-rate) (%) |   [Runtime](#computation-time) (shm) |   [Primal residual](#primal-residual) (shm) |   [Dual residual](#dual-residual) (shm) |   [Duality gap](#duality-gap) (shm) |
-|:---------|------------------------------------:|-------------------------------------:|--------------------------------------------:|----------------------------------------:|------------------------------------:|
-| clarabel |                                45.7 |                                163.8 |                                      1167.7 |                                 17990.1 |                                 1.0 |
-| cvxopt   |                                52.9 |                                 94.1 |                                       819.6 |                                 12587.2 |                                 3.4 |
-| gurobi   |                                26.1 |                                395.5 |                                      1603.1 |                                 24641.6 |                                 1.3 |
-| highs    |                                66.7 |                                 30.7 |                                       428.9 |                                  6663.0 |                                 9.7 |
-| osqp     |                                43.5 |                                 12.7 |                                      9070.8 |                                101467.5 |                               290.5 |
-| piqp     |                                95.7 |                                  1.0 |                                         1.0 |                                     1.0 |                                 1.3 |
-| proxqp   |                                73.2 |                                 53.3 |                                       490.8 |                                  7544.7 |                                 1.7 |
-| qpalm    |                                55.8 |                                  3.6 |                                      1469.3 |                                 16117.9 |                                70.0 |
-| scs      |                                62.3 |                                 15.1 |                                      5721.8 |                                 17049.7 |                                20.0 |
-
-### High accuracy
-
-Solvers are compared over the whole test set by [shifted geometric mean](https://github.com/qpsolvers/qpbenchmark#shifted-geometric-mean) (shm). Lower is better, 1.0 is the best.
-
-|          |   [Success rate](#success-rate) (%) |   [Runtime](#computation-time) (shm) |   [Primal residual](#primal-residual) (shm) |   [Dual residual](#dual-residual) (shm) |   [Duality gap](#duality-gap) (shm) |
-|:---------|------------------------------------:|-------------------------------------:|--------------------------------------------:|----------------------------------------:|------------------------------------:|
-| clarabel |                                34.8 |                                 12.5 |                                         3.6 |                                  4344.3 |                                26.5 |
-| cvxopt   |                                 5.8 |                                  7.8 |                                   1791394.3 |                                   225.5 |                        1473150662.9 |
-| gurobi   |                                 8.0 |                                 26.9 |                                         4.5 |                                   169.2 |                              3735.2 |
-| highs    |                                 0.0 |                                  2.5 |                                     12555.3 |                               6265293.5 |                        6888461608.2 |
-| osqp     |                                26.1 |                                 16.1 |                                         4.2 |                                     2.1 |                              2955.0 |
-| piqp     |                                73.2 |                                  1.0 |                                         1.0 |                                     1.0 |                              4920.4 |
-| proxqp   |                                52.9 |                                  5.9 |                                         2.7 |                                     1.7 |                                 2.2 |
-| qpalm    |                                25.4 |                                  4.8 |                                         3.7 |                                     1.4 |                           1237362.9 |
-| scs      |                                43.5 |                                 10.7 |                                         3.7 |                                     1.8 |                                 1.0 |
-
-### Low accuracy
-
-Solvers are compared over the whole test set by [shifted geometric mean](https://github.com/qpsolvers/qpbenchmark#shifted-geometric-mean) (shm). Lower is better, 1.0 is the best.
-
-|          |   [Success rate](#success-rate) (%) |   [Runtime](#computation-time) (shm) |   [Primal residual](#primal-residual) (shm) |   [Dual residual](#dual-residual) (shm) |   [Duality gap](#duality-gap) (shm) |
-|:---------|------------------------------------:|-------------------------------------:|--------------------------------------------:|----------------------------------------:|------------------------------------:|
-| clarabel |                                46.4 |                                 98.4 |                                         2.8 |                                     8.5 |                                 1.8 |
-| cvxopt   |                                42.0 |                                 58.3 |                                         3.6 |                                     5.0 |                              4357.1 |
-| gurobi   |                                26.1 |                                284.9 |                                         4.0 |                                     6.3 |                                 2.0 |
-| highs    |                                41.3 |                                 18.0 |                                         1.0 |                                    18.0 |                             14023.4 |
-| osqp     |                                21.0 |                                 52.8 |                                         3.2 |                                     4.9 |                              3286.4 |
-| piqp     |                                97.1 |                                  1.0 |                                         3.1 |                                     1.1 |                                 1.0 |
-| proxqp   |                                71.0 |                                 36.0 |                                         1.6 |                                     2.2 |                                13.1 |
-| qpalm    |                                31.2 |                                  3.4 |                                         1.9 |                                     1.0 |                             11863.2 |
-| scs      |                                73.2 |                                 24.5 |                                        34.4 |                                     3.2 |                                 1.0 |
-
-### Mid accuracy
-
-Solvers are compared over the whole test set by [shifted geometric mean](https://github.com/qpsolvers/qpbenchmark#shifted-geometric-mean) (shm). Lower is better, 1.0 is the best.
-
-|          |   [Success rate](#success-rate) (%) |   [Runtime](#computation-time) (shm) |   [Primal residual](#primal-residual) (shm) |   [Dual residual](#dual-residual) (shm) |   [Duality gap](#duality-gap) (shm) |
-|:---------|------------------------------------:|-------------------------------------:|--------------------------------------------:|----------------------------------------:|------------------------------------:|
-| clarabel |                                43.5 |                                 46.3 |                                        14.8 |                                    28.0 |                                 1.4 |
-| cvxopt   |                                23.2 |                                 23.5 |                                      8072.1 |                                    30.7 |                           3185883.0 |
-| gurobi   |                                19.6 |                                110.6 |                                        20.1 |                                     8.4 |                                 7.2 |
-| highs    |                                19.6 |                                  8.2 |                                        62.0 |                                 21640.1 |                          10674439.9 |
-| osqp     |                                24.6 |                                 51.9 |                                        17.5 |                                     7.2 |                             29517.2 |
-| piqp     |                                94.2 |                                  1.0 |                                         1.0 |                                     1.0 |                               116.8 |
-| proxqp   |                                66.7 |                                 19.2 |                                        10.0 |                                     3.6 |                                 1.0 |
-| qpalm    |                                31.2 |                                  2.2 |                                         9.1 |                                     1.9 |                           2086773.2 |
-| scs      |                                58.7 |                                 22.3 |                                        18.0 |                                     4.9 |                                 1.1 |
-
-## Results by metric
-
-### Success rate
-
-Precentage of problems each solver is able to solve:
-
-|          |   default |   high_accuracy |   low_accuracy |   mid_accuracy |
-|:---------|----------:|----------------:|---------------:|---------------:|
-| clarabel |        46 |              35 |             46 |             43 |
-| cvxopt   |        53 |               6 |             42 |             23 |
-| gurobi   |        26 |               8 |             26 |             20 |
-| highs    |        67 |               0 |             41 |             20 |
-| osqp     |        43 |              26 |             21 |             25 |
-| piqp     |        96 |              73 |             97 |             94 |
-| proxqp   |        73 |              53 |             71 |             67 |
-| qpalm    |        56 |              25 |             31 |             31 |
-| scs      |        62 |              43 |             73 |             59 |
-
-Rows are [solvers](#solvers) and columns are [settings](#settings). We consider that a solver successfully solved a problem when (1) it returned with a success status and (2) its solution satisfies optimality conditions within [tolerance](#settings). The second table below summarizes the frequency at which solvers return success (1) and the corresponding solution did indeed pass tolerance checks.
-
-Percentage of problems where "solved" return codes are correct:
-
-|          |   default |   high_accuracy |   low_accuracy |   mid_accuracy |
-|:---------|----------:|----------------:|---------------:|---------------:|
-| clarabel |       100 |              91 |             97 |             98 |
-| cvxopt   |        91 |              49 |             78 |             59 |
-| gurobi   |       100 |              82 |            100 |             93 |
-| highs    |        87 |              23 |             59 |             40 |
-| osqp     |        57 |              89 |             61 |             83 |
-| piqp     |        96 |              88 |             98 |             98 |
-| proxqp   |        96 |              92 |             96 |            100 |
-| qpalm    |        57 |              63 |             34 |             37 |
-| scs      |        75 |              96 |             96 |             98 |
-
-### Computation time
-
-We compare solver computation times over the whole test set using the shifted geometric mean. Intuitively, a solver with a shifted-geometric-mean runtime of Y is Y times slower than the best solver over the test set. See [Metrics](https://github.com/qpsolvers/qpbenchmark#metrics) for details.
-
-Shifted geometric mean of solver computation times (1.0 is the best):
-
-|          |   default |   high_accuracy |   low_accuracy |   mid_accuracy |
-|:---------|----------:|----------------:|---------------:|---------------:|
-| clarabel |     163.8 |            12.5 |           98.4 |           46.3 |
-| cvxopt   |      94.1 |             7.8 |           58.3 |           23.5 |
-| gurobi   |     395.5 |            26.9 |          284.9 |          110.6 |
-| highs    |      30.7 |             2.5 |           18.0 |            8.2 |
-| osqp     |      12.7 |            16.1 |           52.8 |           51.9 |
-| piqp     |       1.0 |             1.0 |            1.0 |            1.0 |
-| proxqp   |      53.3 |             5.9 |           36.0 |           19.2 |
-| qpalm    |       3.6 |             4.8 |            3.4 |            2.2 |
-| scs      |      15.1 |            10.7 |           24.5 |           22.3 |
-
-Rows are solvers and columns are solver settings. The shift is $sh = 10$. As in the OSQP and ProxQP benchmarks, we assume a solver's run time is at the [time limit](#settings) when it fails to solve a problem.
-
-### Optimality conditions
-
-#### Primal residual
-
-The primal residual measures the maximum (equality and inequality) constraint violation in the solution returned by a solver. We use the shifted geometric mean to compare solver primal residuals over the whole test set. Intuitively, a solver with a shifted-geometric-mean primal residual of Y is Y times less precise on constraints than the best solver over the test set. See [Metrics](https://github.com/qpsolvers/qpbenchmark#metrics) for details.
-
-Shifted geometric means of primal residuals (1.0 is the best):
-
-|          |   default |   high_accuracy |   low_accuracy |   mid_accuracy |
-|:---------|----------:|----------------:|---------------:|---------------:|
-| clarabel |    1167.7 |             3.6 |            2.8 |           14.8 |
-| cvxopt   |     819.6 |       1791394.3 |            3.6 |         8072.1 |
-| gurobi   |    1603.1 |             4.5 |            4.0 |           20.1 |
-| highs    |     428.9 |         12555.3 |            1.0 |           62.0 |
-| osqp     |    9070.8 |             4.2 |            3.2 |           17.5 |
-| piqp     |       1.0 |             1.0 |            3.1 |            1.0 |
-| proxqp   |     490.8 |             2.7 |            1.6 |           10.0 |
-| qpalm    |    1469.3 |             3.7 |            1.9 |            9.1 |
-| scs      |    5721.8 |             3.7 |           34.4 |           18.0 |
-
-Rows are solvers and columns are solver settings. The shift is $sh = 10$. A solver that fails to find a solution receives a primal residual equal to the full [primal tolerance](#settings).
-
-#### Dual residual
-
-The dual residual measures the maximum violation of the dual feasibility condition in the solution returned by a solver. We use the shifted geometric mean to compare solver dual residuals over the whole test set. Intuitively, a solver with a shifted-geometric-mean dual residual of Y is Y times less precise on the dual feasibility condition than the best solver over the test set. See [Metrics](https://github.com/qpsolvers/qpbenchmark#metrics) for details.
-
-Shifted geometric means of dual residuals (1.0 is the best):
-
-|          |   default |   high_accuracy |   low_accuracy |   mid_accuracy |
-|:---------|----------:|----------------:|---------------:|---------------:|
-| clarabel |   17990.1 |          4344.3 |            8.5 |           28.0 |
-| cvxopt   |   12587.2 |           225.5 |            5.0 |           30.7 |
-| gurobi   |   24641.6 |           169.2 |            6.3 |            8.4 |
-| highs    |    6663.0 |       6265293.5 |           18.0 |        21640.1 |
-| osqp     |  101467.5 |             2.1 |            4.9 |            7.2 |
-| piqp     |       1.0 |             1.0 |            1.1 |            1.0 |
-| proxqp   |    7544.7 |             1.7 |            2.2 |            3.6 |
-| qpalm    |   16117.9 |             1.4 |            1.0 |            1.9 |
-| scs      |   17049.7 |             1.8 |            3.2 |            4.9 |
-
-Rows are solvers and columns are solver settings. The shift is $sh = 10$. A solver that fails to find a solution receives a dual residual equal to the full [dual tolerance](#settings).
-
-#### Duality gap
-
-The duality gap measures the consistency of the primal and dual solutions returned by a solver. A duality gap close to zero ensures that the complementarity slackness optimality condition is satisfied. We use the shifted geometric mean to compare solver duality gaps over the whole test set. Intuitively, a solver with a shifted-geometric-mean duality gap of Y is Y times less precise on the complementarity slackness condition than the best solver over the test set. See [Metrics](https://github.com/qpsolvers/qpbenchmark#metrics) for details.
-
-Shifted geometric means of duality gaps (1.0 is the best):
-
-|          |   default |   high_accuracy |   low_accuracy |   mid_accuracy |
-|:---------|----------:|----------------:|---------------:|---------------:|
-| clarabel |       1.0 |            26.5 |            1.8 |            1.4 |
-| cvxopt   |       3.4 |    1473150662.9 |         4357.1 |      3185883.0 |
-| gurobi   |       1.3 |          3735.2 |            2.0 |            7.2 |
-| highs    |       9.7 |    6888461608.2 |        14023.4 |     10674439.9 |
-| osqp     |     290.5 |          2955.0 |         3286.4 |        29517.2 |
-| piqp     |       1.3 |          4920.4 |            1.0 |          116.8 |
-| proxqp   |       1.7 |             2.2 |           13.1 |            1.0 |
-| qpalm    |      70.0 |       1237362.9 |        11863.2 |      2086773.2 |
-| scs      |      20.0 |             1.0 |            1.0 |            1.1 |
-
-Rows are solvers and columns are solver settings. The shift is $sh = 10$. A solver that fails to find a solution receives a duality gap equal to the full [gap tolerance](#settings).
